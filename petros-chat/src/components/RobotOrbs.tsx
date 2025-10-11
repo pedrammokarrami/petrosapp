@@ -10,6 +10,7 @@ import Animated, {
   withSpring,
   withSequence,
   withTiming,
+  SharedValue,
 } from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
 import Svg, { Circle } from 'react-native-svg';
@@ -41,7 +42,7 @@ export interface OrbRef {
 export const RobotOrbs = forwardRef<Record<BotId, OrbRef>, RobotOrbsProps>(
   ({ active, onSelect, theme }, ref) => {
     const orbRefs = useRef<Record<BotId, View | null>>({} as any);
-    const flashScales = useRef<Record<BotId, Animated.SharedValue<number>>>({} as any);
+    const flashScales = useRef<Record<BotId, SharedValue<number>>>({} as any);
 
     // Initialize flash scale values
     BOTS.forEach((bot) => {
@@ -100,7 +101,7 @@ interface OrbProps {
   isActive: boolean;
   onPress: () => void;
   theme: Theme;
-  flashScale: Animated.SharedValue<number>;
+  flashScale: SharedValue<number>;
 }
 
 const Orb = forwardRef<View, OrbProps>(({ bot, isActive, onPress, theme, flashScale }, ref) => {

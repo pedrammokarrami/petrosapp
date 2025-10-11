@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   toast: {
     paddingHorizontal: tokens.spacing.m,
     paddingVertical: tokens.spacing.s,
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
     borderWidth: 2,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.6,

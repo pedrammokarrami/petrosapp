@@ -12,6 +12,9 @@ export interface Theme {
     glow: string;
     text: string;
     subtext: string;
+    cardBg: string;
+    border: string;
+    textSecondary: string;
   };
 }
 
@@ -24,6 +27,9 @@ export const THEMES: Record<AppId, Theme> = {
       glow: '#00FFD1',
       text: '#EAF2FF',
       subtext: '#9BB0C8',
+      cardBg: '#1A1F3C',
+      border: '#2A3F5C',
+      textSecondary: '#7A90B0',
     },
   },
   drvetify: {
@@ -34,6 +40,9 @@ export const THEMES: Record<AppId, Theme> = {
       glow: '#FFD166',
       text: '#E9FFE8',
       subtext: '#A6D7BE',
+      cardBg: '#1A2F2A',
+      border: '#2A4F3A',
+      textSecondary: '#7AC7A8',
     },
   },
   adventurease: {
@@ -44,6 +53,9 @@ export const THEMES: Record<AppId, Theme> = {
       glow: '#FFC857',
       text: '#EAF7FF',
       subtext: '#A6CDE8',
+      cardBg: '#1A2838',
+      border: '#2A4858',
+      textSecondary: '#7ABDE8',
     },
   },
 };

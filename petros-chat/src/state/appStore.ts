@@ -7,6 +7,16 @@ import { create } from 'zustand';
 export type BotId = 'care' | 'vet' | 'diet' | 'behavior';
 export type AppId = 'aigameria' | 'drvetify' | 'adventurease';
 
+export interface Message {
+  id: string;
+  text: string;
+  isUser?: boolean;
+  timestamp: number;
+  kind?: 'message' | 'toast' | 'analysis';
+  role?: 'user' | 'bot';
+  sections?: Array<{ title: string; value: string; bullets: string[] }>;
+}
+
 export interface LastDialog {
   text?: string;
   imageUri?: string;

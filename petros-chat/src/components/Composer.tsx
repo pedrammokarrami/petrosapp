@@ -104,7 +104,7 @@ export const Composer: React.FC<ComposerProps> = ({ onSend, theme }) => {
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
     overflow: 'hidden',
     marginHorizontal: tokens.spacing.m,
     marginBottom: tokens.spacing.m,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: tokens.spacing.s,
     borderWidth: 1,
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
     gap: tokens.spacing.s,
   },
   attachButton: {},

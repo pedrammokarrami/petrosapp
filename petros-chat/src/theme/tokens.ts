@@ -3,7 +3,13 @@
  */
 
 export const tokens = {
-  radius: 24,
+  radius: {
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    full: 9999,
+  },
   blur: 22,
   durations: { 
     xs: 120, 
@@ -12,8 +18,11 @@ export const tokens = {
   },
   spacing: { 
     xs: 8, 
-    s: 12, 
-    m: 16, 
-    l: 24 
+    s: 12,
+    sm: 12,
+    m: 16,
+    md: 16, 
+    l: 24,
+    lg: 24,
   },
 } as const;

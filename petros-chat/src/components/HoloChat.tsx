@@ -135,13 +135,13 @@ const styles = StyleSheet.create({
     gap: tokens.spacing.m,
   },
   imageBubble: {
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
     overflow: 'hidden',
     width: '90%',
   },
   imageBubbleInner: {
     borderWidth: 2,
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
     overflow: 'hidden',
   },
   image: {
@@ -149,14 +149,14 @@ const styles = StyleSheet.create({
     height: 200,
   },
   textBubble: {
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
     overflow: 'hidden',
     maxWidth: '90%',
   },
   textBubbleInner: {
     padding: tokens.spacing.m,
     borderWidth: 2,
-    borderRadius: tokens.radius,
+    borderRadius: tokens.radius.xl,
   },
   text: {
     fontSize: 16,
