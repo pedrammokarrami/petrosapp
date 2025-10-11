@@ -1,0 +1,27 @@
+{
+  "name": "Aigameria - Gaming Community Platform",
+  "short_name": "Aigameria",
+  "description": "Connect with gamers, join tournaments, find gaming groups, and stay updated with gaming news.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#4c1d95",
+  "theme_color": "#8b5cf6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": ["games", "social", "entertainment"],
+  "lang": "en",
+  "dir": "ltr"
+}

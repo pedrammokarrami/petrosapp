@@ -1,0 +1,84 @@
+{
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "error": "خطایی رخ داد",
+    "success": "موفقیت",
+    "cancel": "لغو",
+    "save": "ذخیره",
+    "delete": "حذف",
+    "edit": "ویرایش",
+    "create": "ایجاد",
+    "join": "پیوستن",
+    "leave": "ترک",
+    "search": "جستجو",
+    "filter": "فیلتر",
+    "sort": "مرتب‌سازی",
+    "view": "مشاهده",
+    "more": "بیشتر"
+  },
+  "navigation": {
+    "home": "خانه",
+    "dashboard": "داشبورد",
+    "lfg": "تخته LFG",
+    "tournaments": "مسابقات",
+    "chat": "چت",
+    "news": "اخبار",
+    "settings": "تنظیمات",
+    "profile": "پروفایل"
+  },
+  "auth": {
+    "signIn": "ورود",
+    "signUp": "ثبت‌نام",
+    "signOut": "خروج",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "confirmPassword": "تأیید رمز عبور",
+    "name": "نام کامل",
+    "forgotPassword": "فراموشی رمز عبور؟",
+    "rememberMe": "مرا به خاطر بسپار",
+    "continueWithGoogle": "ادامه با گوگل"
+  },
+  "dashboard": {
+    "welcome": "خوش آمدید، {name}!",
+    "recentActivity": "فعالیت‌های اخیر",
+    "quickActions": "اقدامات سریع",
+    "stats": "آمار",
+    "featuredContent": "محتوای ویژه"
+  },
+  "lfg": {
+    "title": "در جستجوی گروه",
+    "createPost": "ایجاد پست LFG",
+    "game": "بازی",
+    "platform": "پلتفرم",
+    "timeWindow": "بازه زمانی",
+    "skillLevel": "سطح مهارت",
+    "microphone": "میکروفون لازم",
+    "maxPlayers": "حداکثر بازیکن",
+    "description": "توضیحات"
+  },
+  "tournaments": {
+    "title": "مسابقات",
+    "createTournament": "ایجاد مسابقه",
+    "joinTournament": "پیوستن به مسابقه",
+    "entryFee": "هزینه ورود",
+    "prizePool": "جایزه",
+    "startDate": "تاریخ شروع",
+    "participants": "شرکت‌کنندگان",
+    "bracket": "براکت"
+  },
+  "chat": {
+    "title": "چت",
+    "sendMessage": "پیام ارسال کنید...",
+    "online": "آنلاین",
+    "offline": "آفلاین",
+    "typing": "در حال تایپ...",
+    "lastSeen": "آخرین بازدید"
+  },
+  "news": {
+    "title": "اخبار گیمینگ",
+    "readMore": "ادامه مطلب",
+    "publishedAt": "منتشر شده در",
+    "source": "منبع",
+    "categories": "دسته‌بندی‌ها"
+  }
+}

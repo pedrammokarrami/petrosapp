@@ -1,0 +1,32 @@
+{
+  "common": {
+    "loading": "در حال بارگذاری...",
+    "error": "خطا",
+    "success": "موفقیت",
+    "save": "ذخیره",
+    "cancel": "لغو",
+    "delete": "حذف",
+    "edit": "ویرایش",
+    "add": "افزودن",
+    "search": "جستجو"
+  },
+  "navigation": {
+    "home": "خانه",
+    "pets": "حیوانات خانگی من",
+    "appointments": "نوبت‌ها",
+    "reminders": "یادآوری‌ها",
+    "vaccines": "واکسن‌ها",
+    "lostFound": "گمشده و پیدا شده",
+    "clinics": "کلینیک‌ها",
+    "profile": "پروفایل"
+  },
+  "pets": {
+    "title": "حیوانات خانگی من",
+    "addPet": "افزودن حیوان خانگی",
+    "name": "نام",
+    "species": "گونه",
+    "breed": "نژاد",
+    "age": "سن",
+    "weight": "وزن"
+  }
+}

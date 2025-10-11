@@ -1,0 +1,39 @@
+# Application Configuration
+# This file contains all configuration for the three apps: Aigameria, Drvetify, and Adventurease
+
+# App Identification
+APP_SLUG=aigameria
+DOMAIN=localhost:3000
+SERVER_REGION=us-west-2
+DEFAULT_LOCALE=fa
+
+# OpenAI Integration
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Database
+DATABASE_URL=postgresql://username:password@localhost:5432/petrosapp?schema=public
+
+# Authentication
+NEXTAUTH_SECRET=development-secret-key-for-nextauth-that-is-long-enough-32-chars
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+
+# Supabase
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# File Upload
+UPLOADTHING_TOKEN=your_uploadthing_token
+
+# Payments
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+
+# Maps
+MAPBOX_TOKEN=your_mapbox_token
+
+# News RSS Sources (for Aigameria)
+NEWS_RSS_SOURCES=https://www.pcgamer.com/rss/,https://www.gamespot.com/rss/
+
+# Rate Limiting
+RATE_LIMIT_RPM=60

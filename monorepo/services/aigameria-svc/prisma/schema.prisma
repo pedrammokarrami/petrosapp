@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profile AigameriaProfile?
+
+  @@map("users")
+}
+
+model AigameriaProfile {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  mmr       Int      @default(0)
+  playstyle String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("aigameria_profiles")
+}
+
+model AIAnalysisSegment {
+  id        String   @id @default(uuid())
+  app       String   // aigameria, drvetify, adventurease
+  userId    String
+  bot       String   // bot1, bot2, bot3, bot4
+  segment   String   // seg1, seg2, seg3, seg4
+  score     Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, app, bot, segment])
+  @@map("ai_analysis_segments")
+}

@@ -1,0 +1,32 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search"
+  },
+  "navigation": {
+    "home": "Home",
+    "pets": "My Pets",
+    "appointments": "Appointments",
+    "reminders": "Reminders",
+    "vaccines": "Vaccines",
+    "lostFound": "Lost & Found",
+    "clinics": "Clinics",
+    "profile": "Profile"
+  },
+  "pets": {
+    "title": "My Pets",
+    "addPet": "Add Pet",
+    "name": "Name",
+    "species": "Species",
+    "breed": "Breed",
+    "age": "Age",
+    "weight": "Weight"
+  }
+}

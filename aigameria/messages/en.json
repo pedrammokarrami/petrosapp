@@ -1,0 +1,84 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "join": "Join",
+    "leave": "Leave",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "view": "View",
+    "more": "More"
+  },
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "lfg": "LFG Board",
+    "tournaments": "Tournaments",
+    "chat": "Chat",
+    "news": "News",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "name": "Full Name",
+    "forgotPassword": "Forgot Password?",
+    "rememberMe": "Remember Me",
+    "continueWithGoogle": "Continue with Google"
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {name}!",
+    "recentActivity": "Recent Activity",
+    "quickActions": "Quick Actions",
+    "stats": "Statistics",
+    "featuredContent": "Featured Content"
+  },
+  "lfg": {
+    "title": "Looking for Group",
+    "createPost": "Create LFG Post",
+    "game": "Game",
+    "platform": "Platform",
+    "timeWindow": "Time Window",
+    "skillLevel": "Skill Level",
+    "microphone": "Microphone Required",
+    "maxPlayers": "Max Players",
+    "description": "Description"
+  },
+  "tournaments": {
+    "title": "Tournaments",
+    "createTournament": "Create Tournament",
+    "joinTournament": "Join Tournament",
+    "entryFee": "Entry Fee",
+    "prizePool": "Prize Pool",
+    "startDate": "Start Date",
+    "participants": "Participants",
+    "bracket": "Bracket"
+  },
+  "chat": {
+    "title": "Chat",
+    "sendMessage": "Send a message...",
+    "online": "Online",
+    "offline": "Offline",
+    "typing": "is typing...",
+    "lastSeen": "Last seen"
+  },
+  "news": {
+    "title": "Gaming News",
+    "readMore": "Read More",
+    "publishedAt": "Published at",
+    "source": "Source",
+    "categories": "Categories"
+  }
+}

@@ -1,0 +1,238 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  walletId      String    @unique @default(cuid())
+  phone         String?
+  address       String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  pets          Pet[]
+  appointments  Appointment[]
+  reminders     Reminder[]
+  lostPosts     LostPost[]
+  foundTips     FoundTip[]
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Pet {
+  id          String   @id @default(cuid())
+  name        String
+  species     String   // "Dog", "Cat", "Bird", "Fish", "Reptile", "Other"
+  breed       String?
+  sex         String   // "Male", "Female"
+  weight      Float?   // in kg
+  birthDate   DateTime?
+  color       String?
+  microchipId String?
+  medicalNotes String? @db.Text
+  image       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  vaccineRecords VaccineRecord[]
+  appointments   Appointment[]
+  reminders      Reminder[]
+  lostPosts      LostPost[]
+}
+
+model VaccineRecord {
+  id          String   @id @default(cuid())
+  vaccineName String
+  dateGiven   DateTime
+  nextDue     DateTime?
+  vetName     String?
+  notes       String?  @db.Text
+  isCompleted Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  petId       String
+  pet         Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+}
+
+model Clinic {
+  id          String   @id @default(cuid())
+  name        String
+  description String?  @db.Text
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  country     String
+  phone       String
+  email       String?
+  website     String?
+  latitude    Float?
+  longitude   Float?
+  specialties String[] // ["General", "Emergency", "Surgery", "Dental", "Dermatology"]
+  services    String[] // ["Vaccination", "Surgery", "Grooming", "Boarding"]
+  
+  // Opening hours (stored as JSON)
+  openingHours Json?   // { "monday": { "open": "09:00", "close": "18:00" }, ... }
+  
+  rating       Float?  @default(0)
+  reviewCount  Int     @default(0)
+  isVerified   Boolean @default(false)
+  isActive     Boolean @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  appointments Appointment[]
+  reviews      ClinicReview[]
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  date        DateTime
+  time        String   // "09:00", "10:30", etc.
+  duration    Int      @default(30) // in minutes
+  type        String   // "Checkup", "Vaccination", "Surgery", "Emergency", "Grooming"
+  reason      String?  @db.Text
+  notes       String?  @db.Text
+  status      String   @default("pending") // "pending", "confirmed", "completed", "cancelled"
+  price       Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  petId       String
+  pet         Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  
+  clinicId    String
+  clinic      Clinic   @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+}
+
+model Reminder {
+  id          String   @id @default(cuid())
+  title       String
+  description String?  @db.Text
+  type        String   // "vaccination", "medication", "checkup", "grooming", "custom"
+  reminderDate DateTime
+  isCompleted Boolean  @default(false)
+  isRecurring Boolean  @default(false)
+  recurringType String? // "daily", "weekly", "monthly", "yearly"
+  priority    String   @default("medium") // "low", "medium", "high", "urgent"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  petId       String?
+  pet         Pet?     @relation(fields: [petId], references: [id], onDelete: Cascade)
+}
+
+model LostPost {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  lastSeenDate DateTime
+  lastSeenLocation String
+  latitude    Float?
+  longitude   Float?
+  contactInfo String
+  reward      Float?
+  status      String   @default("lost") // "lost", "found", "reunited"
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  petId       String?
+  pet         Pet?     @relation(fields: [petId], references: [id], onDelete: Cascade)
+  
+  foundTips   FoundTip[]
+}
+
+model FoundTip {
+  id          String   @id @default(cuid())
+  description String   @db.Text
+  location    String?
+  contactInfo String
+  isVerified  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  lostPostId  String
+  lostPost    LostPost @relation(fields: [lostPostId], references: [id], onDelete: Cascade)
+  
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ClinicReview {
+  id          String   @id @default(cuid())
+  rating      Int      // 1-5 stars
+  title       String?
+  comment     String?  @db.Text
+  isVerified  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  clinicId    String
+  clinic      Clinic  @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  
+  userId      String
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([clinicId, userId])
+}
